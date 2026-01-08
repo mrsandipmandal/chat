@@ -14,7 +14,9 @@ class BroadcastServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Broadcast::routes();
+        // Register broadcast auth route using session-based middleware so Broadcast::routes
+        // can authorize channels using the Signup model when the user is logged in via session
+        Broadcast::routes(['middleware' => ['web', 'session.auth']]);
 
         require base_path('routes/channels.php');
     }

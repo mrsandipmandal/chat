@@ -15,7 +15,9 @@ return new class extends Migration
     {
         Schema::create('chat_room_users', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('chat_room_id');
+            $table->foreignId('user_id');
+            $table->timestamp('last_seen')->nullable();
         });
     }
 

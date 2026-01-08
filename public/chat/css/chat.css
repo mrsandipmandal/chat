@@ -1,0 +1,49 @@
+.chat-users {
+    height: 100%;
+    background: #f8f9fa;
+}
+
+.chat-user {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+}
+
+.chat-user:hover,
+.chat-user.active {
+    background: #e9ecef;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-body {
+    background: #e5ddd5;
+    overflow-y: auto;
+}
+
+.message {
+    max-width: 60%;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.message.me {
+    background: #dcf8c6;
+    margin-left: auto;
+}
+
+.message.other {
+    background: white;
+}

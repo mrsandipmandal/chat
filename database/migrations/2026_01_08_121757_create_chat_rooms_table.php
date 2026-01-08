@@ -15,6 +15,8 @@ return new class extends Migration
     {
         Schema::create('chat_rooms', function (Blueprint $table) {
             $table->id();
+            $table->string('name')->nullable(); // group name
+            $table->boolean('is_group')->default(false);
             $table->timestamps();
         });
     }

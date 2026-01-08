@@ -15,6 +15,11 @@ return new class extends Migration
     {
         Schema::create('chat_messages', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('chat_room_id');
+            $table->foreignId('from_user_id');
+            $table->text('message')->nullable();
+            $table->string('file_path')->nullable();
+            $table->boolean('is_seen')->default(false);
             $table->timestamps();
         });
     }

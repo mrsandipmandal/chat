@@ -3,9 +3,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\SetupController;
-use App\Http\Controllers\MouzaController;
-use App\Http\Controllers\ReportController;
-
+use App\Http\Controllers\ChatController;
 
 
 /* Login */
@@ -27,6 +25,18 @@ Route::middleware(['isLogged'])->group(function () {
         Route::get('/menu-assign', 'menu_assign');
         Route::post('/menu-assigns', 'menu_assigns')->name('menu.assign');
         Route::get('/menu-status-update', 'menu_status_update')->name('menu.status.update');
+
+        /* Chat */
+        Route::get('/messages', function () {
+            return view('chat.index');
+        });
+
+        Route::post('/messages/send', [ChatController::class,'sendMessage']);
+        Route::post('/messages/typing', [ChatController::class,'typing']);
+        Route::post('/messages/mark-seen', [ChatController::class,'markSeen']);
+        Route::post('/messages/upload', [ChatController::class,'upload']);
+        Route::get('/messages/history', [ChatController::class,'history']);
+
     });
 
     /* Setup  */
